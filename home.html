@@ -39,7 +39,7 @@
     }
     body::before {
       content: "";
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      position: fixed; top: 0; left: 0; width:100%; height:100%;
       background: rgba(0,0,0,0.35);
       z-index: -1;
       pointer-events: none;
@@ -120,8 +120,6 @@
       z-index: 0; pointer-events:none; filter: drop-shadow(0 1px 8px #8f9fff80);
     }
     .gallery-toggle-btn .gallery-btn-icon { display: flex; align-items: center; margin-right: 13px; z-index: 1; }
-    .gallery-toggle-btn .sparkle { margin-right: 2px; stroke: #fffacd; stroke-width: 1.2; filter: drop-shadow(0 0 2px #f9f299);}
-    .gallery-toggle-btn .magnifier { margin-right: 2px; stroke: #fff; filter: drop-shadow(0 0 2px #fff5);}
     .gallery-toggle-btn span { position: relative; z-index: 2; font-weight: bold; font-size: 1.09em; }
     .gallery-toggle-btn:focus { outline: 2.2px solid #23c4f8; }
     #gallery-section {
@@ -176,8 +174,6 @@
       border: none; box-shadow: 0 1px 7px #1116; cursor: pointer; z-index: 21; transition: background 0.15s;
     }
     .close-modal:hover { background: #ffe9e9; }
-    /* CONTACT BUTTON AND MODAL */
-    /* .contact-btn removed, as it's now .gallery-toggle-btn */
     .contact-modal {
       display: none;
       position: fixed; z-index: 1210;
@@ -261,9 +257,6 @@
       text-align:center;
       box-shadow:0 7px 24px #0002;
     }
-    @keyframes fadeIn {0% { opacity:0; }100% { opacity:1; }}
-
-    @media (max-width:900px) { .about-me {flex-direction:column; align-items:flex-start;} .avatar {margin-bottom:15px;} .main-content {padding:20px 4vw;} }
     @media (max-width:600px) {
       .header-inner {padding:10px 8px; border-radius:16px;}
       .brand { font-size: 1.22rem;}
@@ -275,10 +268,10 @@
       .close-modal, .download-btn {top: 13px;}
       .contact-modal-content { min-width: 92vw; padding:18px 7vw 19px 7vw;}
       .contact-modal-content input, .contact-modal-content textarea { width:94vw; }
-      /* Make buttons stack on small screens for accessibility */
       .gallery-row { flex-direction: column !important; gap: 0 !important;}
       .gallery-toggle-btn { width: 100%; margin-bottom: 10px; justify-content: center; }
     }
+    @media (max-width:900px) { .about-me {flex-direction:column; align-items:flex-start;} .avatar {margin-bottom:15px;} .main-content {padding:20px 4vw;} }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition: none !important;
@@ -286,9 +279,11 @@
         animation-iteration-count: 1 !important;
       }
     }
+    @keyframes fadeIn {0% { opacity:0; }100% { opacity:1; }}
   </style>
 </head>
 <body>
+
 <header>
   <div class="header-inner" role="banner">
     <div class="social-icons">
@@ -325,8 +320,6 @@
       <a href="resume.pdf" download class="resume-btn language-btn" style="background:var(--primary);color:#fff;">Download CV</a>
     </div>
   </section>
-
-  <!-- Gallery & Contact Button Row -->
   <div class="gallery-row" style="display: flex; align-items: center; margin-top: 24px; position: relative; gap:13px; flex-wrap: wrap;">
     <div title="Tap to open Gallery"
          style="width: 88px; height: 143px; margin-right: -10px; cursor: pointer; z-index: 2; position:relative;"
@@ -335,9 +328,7 @@
       <!-- (SVG Doraemon here if needed) -->
     </div>
     <button class="gallery-toggle-btn" id="galleryBtn" type="button">
-      <span class="gallery-btn-icon">
-        <!-- (Sparkle & Magnifier SVG if wanted) -->
-      </span>
+      <span class="gallery-btn-icon"></span>
       <span>Gallery</span>
     </button>
     <button class="gallery-toggle-btn" id="contactBtn" type="button" style="background:var(--primary);">
@@ -345,9 +336,6 @@
       <span>Contact</span>
     </button>
   </div>
-
-  <!-- NO separate Contact button needed! -->
-
   <section id="gallery-section">
     <h2 style="margin-bottom:14px">Gallery</h2>
     <div class="gallery-images" id="galleryImages">
@@ -387,7 +375,8 @@
     <label for="contactName">Name</label>
     <input type="text" id="contactName" name="contactName" required maxlength="60" placeholder="Your name">
     <label for="contactNumber">Number</label>
-    <input type="tel" id="contactNumber" name="contactNumber" required pattern="[\d +-]{7,15}" maxlength="15" placeholder="Your phone number">
+    <input type="tel" id="contactNumber" name="contactNumber" 
+      required pattern="[\d +\-]{7,15}" maxlength="15" placeholder="Your phone number">
     <label for="contactMessage">What is your message?</label>
     <textarea id="contactMessage" name="contactMessage" required maxlength="500" placeholder="Type your message here"></textarea>
     <div class="contact-actions">
@@ -404,6 +393,7 @@
 </div>
 
 <script>
+  // DIGITAL CLOCK
   function updateClock() {
     const now = new Date();
     document.getElementById("digitalClock").textContent =
@@ -412,6 +402,7 @@
   setInterval(updateClock, 1000);
   updateClock();
 
+  // THEME TOGGLE
   const themeBtn = document.getElementById("themeToggle");
   themeBtn.onclick = () => {
     document.body.classList.toggle("dark");
@@ -423,6 +414,7 @@
     themeBtn.textContent = "☀️ Light";
   }
 
+  // SCROLL TO TOP
   let scrollBtn = document.getElementById("scrollTopBtn");
   window.onscroll = function () {
     if (document.body.scrollTop > 240 || document.documentElement.scrollTop > 240) {
@@ -439,13 +431,12 @@
     }
   }
 
-  // Modal Gallery (Full Image Preview + Download)
+  // MODAL GALLERY (Full Image Preview + Download)
   const galleryImgs = document.querySelectorAll('.gallery-thumb');
   const modal = document.getElementById('imgModal');
   const modalImg = document.getElementById('modalImg');
   const downloadLink = document.getElementById('downloadLink');
   const closeModal = document.getElementById('closeModal');
-
   galleryImgs.forEach((img) => {
     img.addEventListener('click', function() {
       const src = this.getAttribute('data-full');
@@ -495,26 +486,171 @@
 
   contactForm.onsubmit = function(e) {
     e.preventDefault();
-
     // Compose WhatsApp message
     const name = document.getElementById("contactName").value.trim();
     const number = document.getElementById("contactNumber").value.trim();
     const message = document.getElementById("contactMessage").value.trim();
     let msg = "Name: " + name + "%0ANumber: " + number + "%0AMessage: " + message;
     let waUrl = `https://wa.me/918925427760?text=${msg}`;
-
     // Open WhatsApp with prefilled message
     window.open(waUrl, '_blank');
-
     // Show success modal, close contact modal, reset, do NOT redirect
     contactModal.classList.remove('active');
     successModal.style.display = 'flex';
     setTimeout(function(){
       successModal.style.display = 'none';
     }, 1500);
-
     contactForm.reset();
   }
 </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sureshkumar Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('your-photo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #eaf2ff;
+      line-height: 1.5;
+    }
+
+    h2, h3 {
+      font-weight: 600;
+    }
+    a {
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    a:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- START: improved add-on sections -->
+  <section aria-label="Highlights" style="max-width:760px;margin:18px auto 0;background:rgba(255,255,255,0.08);border:1px solid #ffffff2a;border-radius:16px;padding:14px 10px;backdrop-filter:blur(10px);">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;">
+      <div style="flex:1 1 150px;background:rgba(0,0,0,0.25);border:1px solid #ffffff22;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:1.6rem;font-weight:800;color:#22d3ee;">12+</div>
+        <div style="opacity:.85;">Projects</div>
+      </div>
+      <div style="flex:1 1 150px;background:rgba(0,0,0,0.25);border:1px solid #ffffff22;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:1.6rem;font-weight:800;color:#a78bfa;">ECE</div>
+        <div style="opacity:.85;">3rd Year</div>
+      </div>
+      <div style="flex:1 1 150px;background:rgba(0,0,0,0.25);border:1px solid #ffffff22;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-size:1.1rem;font-weight:800;color:#34d399;letter-spacing:.2px;">Mobile</div>
+        <div style="opacity:.95;font-size:1.1rem;">8925427760</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-label="Skills" style="max-width:760px;margin:14px auto;background:rgba(255,255,255,0.08);border:1px solid #ffffff2a;border-radius:16px;padding:16px 16px 10px;backdrop-filter:blur(10px);">
+    <h2 style="margin:0 0 10px;color:#eaf2ff;font-size:1.2rem;">Skills</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <div style="display:flex;justify-content:space-between;"><span>HTML/CSS</span><span>90%</span></div>
+        <div style="height:10px;background:#0e1324;border:1px solid #334155;border-radius:999px;overflow:hidden;">
+          <div style="height:100%;width:90%;background:linear-gradient(90deg,#22d3ee,#60a5fa);"></div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;"><span>JavaScript</span><span>75%</span></div>
+        <div style="height:10px;background:#0e1324;border:1px solid #334155;border-radius:999px;overflow:hidden;">
+          <div style="height:100%;width:75%;background:linear-gradient(90deg,#a78bfa,#22d3ee);"></div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;"><span>Python</span><span>70%</span></div>
+        <div style="height:10px;background:#0e1324;border:1px solid #334155;border-radius:999px;overflow:hidden;">
+          <div style="height:100%;width:70%;background:linear-gradient(90deg,#34d399,#22d3ee);"></div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;"><span>UI/UX</span><span>65%</span></div>
+        <div style="height:10px;background:#0e1324;border:1px solid #334155;border-radius:999px;overflow:hidden;">
+          <div style="height:100%;width:65%;background:linear-gradient(90deg,#f472b6,#a78bfa);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-label="Projects" style="max-width:760px;margin:14px auto;background:rgba(255,255,255,0.08);border:1px solid #ffffff2a;border-radius:16px;padding:16px;backdrop-filter:blur(10px);">
+    <h2 style="margin:0 0 10px;color:#eaf2ff;font-size:1.2rem;">Projects</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <article style="background:rgba(0,0,0,0.25);border:1px solid #ffffff22;border-radius:12px;padding:12px;">
+        <h3 style="margin:0 0 6px;">Portfolio Website</h3>
+        <p style="opacity:.9;margin:0 0 10px;">Glassmorphism UI with gallery and WhatsApp contact.</p>
+        <p style="display:flex;gap:10px;margin:0;">
+          <a href="#" style="padding:6px 10px;border-radius:10px;border:1px solid #22d3ee55;background:#0b1220;color:#22d3ee;">Live</a>
+          <a href="https://github.com/ssureshkxmar" target="_blank" rel="noopener" style="padding:6px 10px;border-radius:10px;border:1px solid #a78bfa55;background:#0b1220;color:#a78bfa;">Code</a>
+        </p>
+      </article>
+      <article style="background:rgba(0,0,0,0.25);border:1px solid #ffffff22;border-radius:12px;padding:12px;">
+        <h3 style="margin:0 0 6px;">IoT Accident Detection</h3>
+        <p style="opacity:.9;margin:0 0 10px;">Sensor-based detection with emergency SMS alerts.</p>
+        <p style="display:flex;gap:10px;margin:0;">
+          <a href="#" style="padding:6px 10px;border-radius:10px;border:1px solid #22d3ee55;background:#0b1220;color:#22d3ee;">Case</a>
+          <a href="https://github.com/ssureshkxmar" target="_blank" rel="noopener" style="padding:6px 10px;border-radius:10px;border:1px solid #a78bfa55;background:#0b1220;color:#a78bfa;">Repo</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Timeline" style="max-width:760px;margin:14px auto;background:rgba(255,255,255,0.08);border:1px solid #ffffff2a;border-radius:16px;padding:16px;backdrop-filter:blur(10px);">
+    <h2 style="margin:0 0 12px;color:#eaf2ff;font-size:1.2rem;">Journey</h2>
+    <div style="position:relative;margin-left:14px;padding-left:16px;">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#22d3ee33;"></div>
+
+      <div style="position:relative;margin:0 0 12px;">
+        <span style="position:absolute;left:-21px;top:3px;width:10px;height:10px;border-radius:50%;background:#22d3ee;box-shadow:0 0 10px #22d3eeaa;"></span>
+        <h3 style="margin:0 0 4px;">LKG – 12th - JMHSS, Neyveli</h3>
+        <p style="margin:0;opacity:.9;">Up to 2023 - Start year not specified</p>
+      </div>
+
+      <div style="position:relative;margin:0 0 12px;">
+        <span style="position:absolute;left:-21px;top:3px;width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399aa;"></span>
+        <h3 style="margin:0 0 4px;">B.E. ECE - Kalasalingam University, Krishnankovil</h3>
+        <p style="margin:0;opacity:.9;">2023 — 2027 - Currently in 3rd Year</p>
+      </div>
+
+      <div style="position:relative;margin:0 0 12px;">
+        <span style="position:absolute;left:-21px;top:3px;width:10px;height:10px;border-radius:50%;background:#a78bfa;box-shadow:0 0 10px #a78bfaaa;"></span>
+        <h3 style="margin:0 0 4px;">Portfolio + UI Components</h3>
+        <p style="margin:0;opacity:.9;">2024 — 2025 - Built responsive sites and icon sets</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Testimonials" style="max-width:760px;margin:14px auto;background:rgba(255,255,255,0.08);border:1px solid #ffffff2a;border-radius:16px;padding:16px;backdrop-filter:blur(10px);">
+    <h2 style="margin:0 0 10px;font-size:1.2rem;">Testimonials</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <blockquote style="margin:0;background:rgba(0,0,0,0.25);border:1px solid #ffffff22;border-radius:12px;padding:12px;">
+        “Cleans up designs quickly and ships polished UI.” — Mentor
+      </blockquote>
+      <blockquote style="margin:0;background:rgba(0,0,0,0.25);border:1px solid #ffffff22;border-radius:12px;padding:12px;">
+        “Reliable with front-end integration and delivery.” — Teammate
+      </blockquote>
+    </div>
+  </section>
+
+  <footer style="max-width:760px;margin:16px auto 24px;background:rgba(255,255,255,0.08);border:1px solid #ffffff2a;border-radius:16px;padding:14px;backdrop-filter:blur(10px);text-align:center;">
+    <p style="margin:0 0 8px;">© 2025 Sureshkumar - Made in Tamil Nadu</p>
+    <p style="margin:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <a href="mailto:ssureshkxmar@gmail.com" style="padding:7px 12px;border-radius:12px;border:1px solid #22d3ee55;background:#0b1220;color:#22d3ee;">Email</a>
+      <a href="https://wa.me/918925427760" target="_blank" rel="noopener" style="padding:7px 12px;border-radius:12px;border:1px solid #a78bfa55;background:#0b1220;color:#a78bfa;">WhatsApp</a>
+      <a href="tel:8925427760" style="padding:7px 12px;border-radius:12px;border:1px solid #34d39955;background:#0b1220;color:#34d399;">Call: 8925427760</a>
+    </p>
+  </footer>
+  <!-- END: improved add-on sections -->
+
 </body>
 </html>
